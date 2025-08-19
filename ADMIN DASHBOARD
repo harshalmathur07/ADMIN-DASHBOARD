@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #111827;
+      --accent: #2563eb;
+    }
+    body.dark {
+      --bg: #1f2937;
+      --card: #374151;
+      --text: #f9fafb;
+      --accent: #3b82f6;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height:100vh; display:grid; grid-template-rows:auto 1fr; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:16px; background:var(--card); box-shadow:0 2px 6px rgba(0,0,0,.1);}
+    header h1 { font-size:1.3rem; }
+    header button { padding:8px 14px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; font-weight:bold; }
+    main { display:grid; grid-template-columns:200px 1fr; }
+    nav { background:var(--card); padding:16px; display:flex; flex-direction:column; gap:12px; }
+    nav a { color:var(--text); text-decoration:none; font-weight:600; padding:8px; border-radius:6px; transition:.2s; }
+    nav a:hover { background:var(--accent); color:#fff; }
+    section { padding:20px; display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card { background:var(--card); padding:16px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+    .card h2 { font-size:1rem; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+    <button onclick="toggleTheme()">Switch Theme</button>
+  </header>
+  <main>
+    <nav>
+      <a href="#">Overview</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </nav>
+    <section>
+      <div class="card">
+        <h2>Total Users</h2>
+        <p>1,245</p>
+      </div>
+      <div class="card">
+        <h2>Active Sessions</h2>
+        <p>342</p>
+      </div>
+      <div class="card">
+        <h2>Revenue</h2>
+        <p>$45,210</p>
+      </div>
+      <div class="card">
+        <h2>Support Tickets</h2>
+        <p>18 Open</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleTheme(){
+      document.body.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>
+
+<!-- 
+Title: Admin Dashboard with CSS Grid and Theme Switching
+Description: A responsive admin dashboard built using CSS Grid layout for sidebar, header, and cards. It features a dynamic theme switcher that toggles between light and dark modes for improved user experience.
+-->
